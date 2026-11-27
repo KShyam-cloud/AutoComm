@@ -1,5 +1,7 @@
 # AutoComm
 
+![AutoComm screenshot](docs/screenshot.png)
+
 **Python (Flask) app that automates communication: summarize text, PDFs and emails, plus speech conversion.**
 
 AutoComm puts several everyday language tools in one web app and automates the main one: it watches a Gmail inbox and summarizes every new email by itself, with no clicks needed.
