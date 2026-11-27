@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="stats">
+  <div class="stat"><b>{{ total }}</b>Total jobs</div>
+  <div class="stat"><b>{{ emails }}</b>Emails processed</div>
+  {% for name, n in counts %}
+  <div class="stat"><b>{{ n }}</b>{{ name }}</div>
+  {% endfor %}
+</div>
+
+<div class="box">
+  <form method="get">
+    <label>Filter:
+      <select name="service" onchange="this.form.submit()">
+        <option value="">All</option>
+        {% for name, n in counts %}
+        <option value="{{ name }}" {% if name == service %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+  <table>
+    <tr><th>Time (UTC)</th><th>Service</th><th>Result</th></tr>
+    {% for job in jobs %}
+    <tr>
+      <td>{{ job.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>{{ job.service }}</td>
+      <td>{{ (job.output_text or "")[:120] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No jobs yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

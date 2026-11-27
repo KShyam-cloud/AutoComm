@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Speech to Text</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="audio" accept=".wav">
+  <select name="language">
+    {% for name, code in languages.items() %}
+    <option value="{{ code }}" {% if code == lang %}selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Convert to text</button>
+</form>
+
+{% if error %}<div class="box" style="color:red">{{ error }}</div>{% endif %}
+{% if result %}
+<div class="box"><strong>Text:</strong><p>{{ result }}</p></div>
+{% endif %}
+{% endblock %}

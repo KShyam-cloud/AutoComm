@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>PDF Extractor</h2>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="pdf" accept=".pdf">
+  <button type="submit">Extract and summarize</button>
+</form>
+
+{% if error %}<div class="box" style="color:red">{{ error }}</div>{% endif %}
+{% if summary %}
+<div class="box"><strong>Summary:</strong><p>{{ summary }}</p></div>
+<div class="box"><strong>Full text:</strong><pre style="white-space:pre-wrap">{{ text }}</pre></div>
+{% endif %}
+{% endblock %}

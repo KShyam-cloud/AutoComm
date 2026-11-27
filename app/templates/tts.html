@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Text to Speech</h2>
+<form method="post">
+  <textarea name="text" placeholder="Type text to read aloud...">{{ text }}</textarea>
+  <button type="submit">Convert to audio</button>
+</form>
+
+{% if error %}<div class="box" style="color:red">{{ error }}</div>{% endif %}
+{% if audio %}
+<div class="box">
+  <strong>Audio:</strong><br>
+  <audio controls src="/audio/{{ audio }}"></audio>
+  <p><a href="/audio/{{ audio }}" download>Download .wav</a></p>
+</div>
+{% endif %}
+{% endblock %}

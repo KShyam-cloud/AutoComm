@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+python-dotenv
+pymupdf
+transformers
+sentencepiece
+sacremoses
+torch
+deep-translator
+apscheduler

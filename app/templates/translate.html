@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Translator</h2>
+<form method="post">
+  <textarea name="text" placeholder="Type or paste text...">{{ text }}</textarea>
+  <br>
+  <label>Translate to:
+    <select name="target">
+      {% for name, code in languages.items() %}
+      <option value="{{ code }}" {% if code == target %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Translate</button>
+</form>
+
+{% if error %}<div class="box" style="color:red">{{ error }}</div>{% endif %}
+{% if result %}
+<div class="box"><strong>Translation:</strong><p>{{ result }}</p></div>
+{% endif %}
+{% endblock %}

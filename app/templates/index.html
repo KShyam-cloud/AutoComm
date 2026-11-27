@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Summarizer</h2>
+<form method="post">
+  <textarea name="text" placeholder="Paste a long text here...">{{ text }}</textarea>
+  <button type="submit">Summarize</button>
+</form>
+
+{% if result %}
+<div class="box"><strong>Summary:</strong><p>{{ result }}</p></div>
+{% endif %}
+
+<h3>Recent jobs</h3>
+{% for job in jobs %}
+<div class="box"><small>{{ job.created_at }} | {{ job.service }}</small><p>{{ job.output_text }}</p></div>
+{% else %}
+<p>No jobs yet.</p>
+{% endfor %}
+{% endblock %}
